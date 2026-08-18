@@ -1,0 +1,10 @@
+{
+  "name": "Precision Clockwork",
+  "fits": "Automation, workflow, orchestration, process, throughput. Films where the point is that many small things happen reliably.",
+  "prompt": "A minimal, precise underscore built from small repeating elements that interlock. Clean and mechanical in a satisfying way — order emerging from parts. Understated, never busy",
+  "instrumentation": "Soft muted marimba or plucked synth in a gentle repeating figure, a warm low pad underneath, occasional sustained string note",
+  "tempo": "Steady and moderate, around 90 BPM, with a light regular pulse",
+  "avoid": "drum kit, hi-hats, snare, heavy bass, syncopation",
+  "gain_db": -24,
+  "seed": 6390
+}

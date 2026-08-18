@@ -1,0 +1,10 @@
+{
+  "name": "Bright Momentum",
+  "fits": "Product launch, social cutdowns, teasers, anything under 45 seconds where the energy is the point.",
+  "prompt": "A light, forward-moving modern electronic underscore. Optimistic and clean with a sense of things getting easier. Contemporary and uncluttered — energy without noise",
+  "instrumentation": "Warm arpeggiated synth, soft sub bass, gentle plucked lead, airy pad underneath",
+  "tempo": "Moderate and steady, around 110 BPM, light pulse, no drum kit",
+  "avoid": "heavy drums, EDM drops, risers, vocal chops, snare builds",
+  "gain_db": -20,
+  "seed": 7742
+}

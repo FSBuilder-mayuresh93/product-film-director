@@ -1,0 +1,10 @@
+{
+  "name": "Weightless Modern",
+  "fits": "AI, agentic systems, abstraction, anything where the subject has no physical form. Good under generated atmosphere footage.",
+  "prompt": "A glassy, weightless ambient texture. Modern and slightly synthetic, spacious and clean, with a sense of intelligence rather than emotion. Cool-toned and calm",
+  "instrumentation": "Glassy bell-like sustained tones, wide airy pads, a very soft low sine bass, faint granular texture",
+  "tempo": "Slow, no beat, around 60 BPM, entirely atmospheric",
+  "avoid": "acoustic instruments, piano, strings, drums, anything warm or organic",
+  "gain_db": -23,
+  "seed": 9026
+}

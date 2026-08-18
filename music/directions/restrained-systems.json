@@ -1,0 +1,10 @@
+{
+  "name": "Restrained Systems",
+  "fits": "Infrastructure, platform, governance, architecture, enterprise IT. Any film whose credibility depends on sounding like an engineering decision rather than a pitch.",
+  "prompt": "A spare, restrained ambient underscore. Cool and considered, with a sense of quiet competence rather than drama. Almost no melodic movement — the music holds still and lets the space do the work",
+  "instrumentation": "A low sustained synth pad, occasional single piano notes with long decay, a faint high shimmer far back in the mix",
+  "tempo": "Very slow, around 60 BPM, no perceptible beat, no rhythmic pulse",
+  "avoid": "arpeggios, plucked ostinato, bells, anything with a repeating rhythmic figure",
+  "gain_db": -22,
+  "seed": 4127
+}

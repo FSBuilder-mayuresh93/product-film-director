@@ -1,0 +1,10 @@
+{
+  "name": "Human Scale",
+  "fits": "Customer stories, testimonials, people and teams, the beat where the film stops talking about systems and talks about someone.",
+  "prompt": "An intimate solo piano piece with a felt, close-recorded quality. Warm and unhurried, a little imperfect. It should feel like one person thinking, not a production",
+  "instrumentation": "Solo felt piano, close and soft, with a faint warm string pad far underneath",
+  "tempo": "Slow and rubato, around 70 BPM, no fixed beat",
+  "avoid": "strings swells, drums, synth, anything that sounds produced or cinematic",
+  "gain_db": -22,
+  "seed": 3361
+}

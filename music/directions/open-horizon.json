@@ -1,0 +1,10 @@
+{
+  "name": "Open Horizon",
+  "fits": "Vision films, leadership address, the resolution beats of a launch. Anything whose last line is about where this goes next.",
+  "prompt": "A warm, slowly opening orchestral ambient piece. Hopeful and expansive without being triumphant or sentimental. It should feel like the moment a long argument resolves — earned, not announced",
+  "instrumentation": "Sustained warm strings building in layers, soft low brass far back, a gentle piano figure, subtle warm pad underneath",
+  "tempo": "Slow and unhurried, around 65 BPM, no drums",
+  "avoid": "percussion, cymbal swells, choir, epic trailer drums, anything triumphal",
+  "gain_db": -22,
+  "seed": 2054
+}

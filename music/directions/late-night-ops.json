@@ -1,0 +1,10 @@
+{
+  "name": "Late Night Ops",
+  "fits": "The 3 a.m. pager, on-call, the ops floor after hours, resilience and fatigue. Pairs with cold blue footage.",
+  "prompt": "A dark, wide ambient texture with a lot of air in it. The feeling of a quiet room at night with something running in the background. Atmospheric and still, faintly lonely, never bleak",
+  "instrumentation": "Deep filtered pads, distant sustained tones, a faint low drone, occasional soft piano note with heavy reverb",
+  "tempo": "Extremely slow, no beat, no pulse, around 55 BPM",
+  "avoid": "melody, percussion, plucked instruments, anything with a clear rhythm",
+  "gain_db": -24,
+  "seed": 1508
+}

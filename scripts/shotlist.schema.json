@@ -1,0 +1,408 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://opspg.local/product-film-director/shotlist.schema.json",
+  "title": "shotlist",
+  "description": "The single contract every stage of the film reads and writes. story-architect fills `beats`; shot-designer fills `shots` and `look`; narrate.py fills `audio.vo`, `captions.srt` and each shot's `duration`; veo_client.py fills each veo shot's `file` and `render`; shot-review sets `status`; assemble.py reads the whole thing and cuts the film.",
+  "type": "object",
+  "required": [
+    "title",
+    "shots"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Film title, used for output filenames."
+    },
+    "audience": {
+      "type": "string",
+      "description": "Who this cut is for, e.g. 'CIO/CTO', 'engineering leads', 'board'. One film per audience \u2014 do not average them."
+    },
+    "runtime_target": {
+      "type": "number",
+      "description": "Seconds. The edit is judged against this; overrun means cut a beat, not speed up the VO."
+    },
+    "fps": {
+      "type": "integer",
+      "default": 30,
+      "enum": [
+        24,
+        25,
+        30
+      ]
+    },
+    "resolution": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "default": [
+        1920,
+        1080
+      ],
+      "description": "Master frame size. Veo delivers 720p/1080p/4k 16:9 or 9:16; everything is conformed to this."
+    },
+    "look": {
+      "type": "object",
+      "description": "The style bible. Every veo prompt appends `look.prompt_suffix`; every motion/still shot obeys `look.palette` and `look.type`. Written once, never varied per shot \u2014 this is what stops a generated film looking like six different films.",
+      "properties": {
+        "prompt_suffix": {
+          "type": "string",
+          "description": "Appended verbatim to every Veo prompt. Camera, lens, grade, lighting, film stock, mood. Keep under ~60 words."
+        },
+        "negative_prompt": {
+          "type": "string",
+          "description": "Global negative, appended to every shot's own negative. Almost always includes text/logos/watermarks/captions/subtitles/UI."
+        },
+        "palette": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Hex values shared by graphics and grade."
+        },
+        "type": {
+          "type": "object",
+          "properties": {
+            "family": {
+              "type": "string"
+            },
+            "weight": {
+              "type": "string"
+            },
+            "case": {
+              "type": "string"
+            }
+          }
+        },
+        "grade": {
+          "type": "string",
+          "description": "Raw ffmpeg filter applied to every shot for a common grade, e.g. eq=saturation=0.92:contrast=1.04"
+        },
+        "reference_images": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 3,
+          "description": "Paths or gs:// URIs passed to every veo shot as style references. Max 3 (Veo limit). This is the strongest continuity lever available."
+        }
+      }
+    },
+    "beats": {
+      "type": "array",
+      "description": "The story spine from story-architect. One beat per idea. Beat ids match shot ids so narrate.py can align durations.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "vo"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable id, e.g. '03'. Must match the shot it plays under."
+          },
+          "function": {
+            "type": "string",
+            "enum": [
+              "hook",
+              "stakes",
+              "turn",
+              "reveal",
+              "proof",
+              "objection",
+              "ask",
+              "close"
+            ],
+            "description": "What this beat does to the viewer. If two adjacent beats have the same function, one of them is redundant."
+          },
+          "vo": {
+            "type": "string",
+            "description": "Spoken words, exactly as they will be said. Numerals spelled out, initialisms spaced ('A P I', 'I T') so TTS reads them as letters."
+          },
+          "on_screen": {
+            "type": "string",
+            "description": "What the viewer sees while this is said \u2014 the counterpoint to the VO, not an illustration of it."
+          },
+          "source": {
+            "type": "string",
+            "description": "Where this claim comes from: slide number, doc section, or 'director' if invented. Anything marked 'director' must be approved before render."
+          },
+          "music": {
+            "type": "string",
+            "description": "Optional music cue for this beat, e.g. 'open up, warmer, the first real movement'. score-film turns it into a [m:ss] timestamp instruction for Lyria 3 Pro. Write what the music does, not what is on screen. Three or four across a whole film \u2014 a cue on every beat produces music that fidgets."
+          }
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable id, e.g. '03'. Becomes shots/03.mp4."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "veo",
+              "motion",
+              "still"
+            ],
+            "description": "veo = generated footage (metaphor, human, atmosphere \u2014 never product truth). motion = deterministic graphics rendered from real data/geometry (architecture, UI, numbers, names). still = a rendered slide or image held with an optional push-in."
+          },
+          "beat": {
+            "type": "string",
+            "description": "Beat id this shot serves."
+          },
+          "duration": {
+            "type": "number",
+            "description": "Seconds on screen in the final cut. narrate.py rewrites this to fit the VO. For veo shots the generated clip is 4/6/8s and is trimmed to this."
+          },
+          "file": {
+            "type": "string",
+            "description": "Rendered media. Filled by veo_client.py / motion_render.py, or set by hand."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "rendered",
+              "approved",
+              "rejected"
+            ],
+            "default": "pending"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Review notes from shot-review \u2014 why it was rejected and what to change."
+          },
+          "prompt": {
+            "type": "string",
+            "description": "veo: the shot description. Subject, action, camera move, lens, lighting, mood. One shot, one continuous move. No cuts inside a prompt."
+          },
+          "negative_prompt": {
+            "type": "string"
+          },
+          "duration_seconds": {
+            "type": "integer",
+            "enum": [
+              4,
+              6,
+              8
+            ],
+            "default": 8,
+            "description": "veo: generated length. Always generate longer than you need and trim in the edit."
+          },
+          "aspect": {
+            "type": "string",
+            "enum": [
+              "16:9",
+              "9:16"
+            ],
+            "default": "16:9"
+          },
+          "resolution_veo": {
+            "type": "string",
+            "enum": [
+              "720p",
+              "1080p",
+              "4k"
+            ],
+            "default": "1080p"
+          },
+          "samples": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "default": 1,
+            "description": "veo: candidates per submit. 2 on hero shots, 1 elsewhere \u2014 every extra sample costs the same as the first."
+          },
+          "seed": {
+            "type": "integer",
+            "description": "veo: pin to reproduce a take. Note the seed of anything approved."
+          },
+          "image": {
+            "type": "string",
+            "description": "veo: first frame (path or gs://). Use a rendered graphic here to anchor product truth into generated motion."
+          },
+          "last_frame": {
+            "type": "string",
+            "description": "veo: end frame \u2014 interpolates between image and this. The cleanest way to hand one shot into the next."
+          },
+          "reference_images": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "asset",
+                    "style"
+                  ],
+                  "default": "style"
+                }
+              }
+            }
+          },
+          "extend_from": {
+            "type": "string",
+            "description": "veo: path to a clip to continue. Cheaper continuity than re-rolling a longer shot."
+          },
+          "generate_audio": {
+            "type": "boolean",
+            "default": false,
+            "description": "Leave false. The film carries a scripted VO; model-invented dialogue and mismatched ambience are the two fastest ways to make a corporate film unusable."
+          },
+          "source": {
+            "type": "string",
+            "description": "motion: the html/svg to render. still: the png/jpg to hold."
+          },
+          "push": {
+            "type": "number",
+            "description": "still: end scale for a slow push-in, e.g. 1.06. Nothing is ever truly static."
+          },
+          "in": {
+            "type": "number",
+            "default": 0,
+            "description": "Trim point into the source clip."
+          },
+          "speed": {
+            "type": "number",
+            "default": 1.0
+          },
+          "grade": {
+            "type": "string",
+            "description": "Per-shot ffmpeg filter, on top of look.grade."
+          },
+          "pad_color": {
+            "type": "string",
+            "default": "white"
+          },
+          "transition": {
+            "type": "string",
+            "enum": [
+              "cut",
+              "fade"
+            ],
+            "default": "fade",
+            "description": "How this shot arrives. Cut on energy, fade on time passing. A film that fades every join reads as a slideshow."
+          },
+          "transition_dur": {
+            "type": "number",
+            "default": 0.5
+          },
+          "disabled": {
+            "type": "boolean",
+            "default": false,
+            "description": "Keep a killed shot in the list rather than deleting it \u2014 the reason it died is worth having."
+          },
+          "render": {
+            "type": "object",
+            "description": "Written by veo_client.py: model, seed, operation name, cost, timestamp."
+          }
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "vo": {
+          "type": "string",
+          "description": "Voiceover wav. narrate.py writes a scratch one; replace with a real recording at the same path and re-cut."
+        },
+        "music": {
+          "type": "string",
+          "description": "Music bed. Generate it with score-film / lyria_client.py, which writes it at exactly the film's runtime with a resolved ending. Looped and ducked under the VO automatically if it is shorter than the film."
+        },
+        "music_gain_db": {
+          "type": "number",
+          "default": -22,
+          "description": "Bed level before ducking. If you can hum along, it is too loud."
+        },
+        "lead": {
+          "type": "number",
+          "default": 0.55,
+          "description": "Silence before each beat's line \u2014 the viewer needs to see the shot before they are told about it."
+        },
+        "tail": {
+          "type": "number",
+          "default": 0.95,
+          "description": "Silence after. Cutting on the last syllable is the most common amateur tell."
+        },
+        "music_direction": {
+          "type": "string",
+          "description": "Name of the direction used, e.g. 'Restrained Systems'. Written by lyria_client.py --write-shotlist."
+        },
+        "music_prompt": {
+          "type": "string",
+          "description": "The prompt actually sent to Lyria, including timestamp cues. On the fallback path this is the rebuilt prompt the model that answered was sent, not the one built for Lyria 3 Pro \u2014 so re-running it reproduces this bed."
+        },
+        "music_model": {
+          "type": "string",
+          "description": "The Lyria model that actually answered \u2014 lyria-3-pro-preview, lyria-3-clip-preview or the lyria-002 fallback."
+        },
+        "music_seed": {
+          "type": "integer",
+          "description": "Generation seed. Fix it and a series of films scores identically."
+        },
+        "music_negative_prompt": {
+          "type": "string",
+          "description": "The negative prompt sent alongside. Kept so the bed can be regenerated without the direction file."
+        }
+      }
+    },
+    "captions": {
+      "type": "object",
+      "properties": {
+        "srt": {
+          "type": "string"
+        },
+        "style": {
+          "type": "string",
+          "description": "libass force_style string for burn-in."
+        }
+      }
+    },
+    "open": {
+      "type": "object",
+      "properties": {
+        "fade_in": {
+          "type": "number",
+          "default": 0.6
+        },
+        "color": {
+          "type": "string",
+          "default": "black"
+        }
+      }
+    },
+    "close": {
+      "type": "object",
+      "properties": {
+        "fade_out": {
+          "type": "number",
+          "default": 0.9
+        },
+        "color": {
+          "type": "string",
+          "default": "black"
+        }
+      }
+    }
+  }
+}

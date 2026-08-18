@@ -1,0 +1,10 @@
+{
+  "name": "Quiet Urgency",
+  "fits": "Incidents, outages, risk, cost of inaction, the problem half of a problem-solution film. Use it for the first two thirds and change direction at the turn, or it will still sound like the problem at the end.",
+  "prompt": "A tense, low-level underscore with an undercurrent of pressure. Serious and controlled, never panicked — the feeling of something being handled while the clock runs. Dark but clean",
+  "instrumentation": "Low sustained strings, a slow pulsing bass note underneath, sparse muted piano, a very faint high sustained tone",
+  "tempo": "Slow, around 70 BPM, with a subtle pulse felt rather than heard",
+  "avoid": "drums, cymbals, brass stabs, orchestral hits, trailer risers",
+  "gain_db": -24,
+  "seed": 8813
+}

@@ -1,0 +1,20 @@
+{
+  "name": "mayuresh-plugins",
+  "owner": {
+    "name": "Mayuresh",
+    "url": "https://github.com/FSBuilder-mayuresh93"
+  },
+  "plugins": [
+    {
+      "name": "product-film-director",
+      "source": "./",
+      "description": "Turns decks, docs and a rough message into a finished product film — story spine, shot list, Google Veo generation, a Google Lyria score, QC and final cut.",
+      "version": "0.2.0",
+      "author": {
+        "name": "Mayuresh"
+      },
+      "license": "MIT",
+      "keywords": ["video", "veo", "storyboard", "product-marketing", "ffmpeg", "music", "lyria", "score"]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "product-film-director",
+  "version": "0.2.0",
+  "description": "Turns decks, docs and a rough message into a finished product film \u2014 story spine, shot list, Google Veo generation, a Google Lyria score, QC and final cut.",
+  "author": {
+    "name": "Mayuresh"
+  },
+  "keywords": [
+    "video",
+    "veo",
+    "storyboard",
+    "product-marketing",
+    "ffmpeg",
+    "music",
+    "lyria",
+    "score"
+  ],
+  "license": "MIT"
+}
